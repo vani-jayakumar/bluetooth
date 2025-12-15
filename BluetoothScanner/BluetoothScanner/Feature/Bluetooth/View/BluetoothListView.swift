@@ -13,10 +13,10 @@ struct BluetoothListView: View {
     @State private var selectedDevice: Device?
     var body: some View {
         NavigationStack {
-            VStack(spacing: 20) {
+            VStack(spacing: UIConstants.screenWidth * 0.05333333333) {
                
                 // Buttons
-                HStack(spacing: 12) {
+                HStack(spacing: UIConstants.screenWidth * 0.032) {
                     Spacer()
                     Button {
                         viewModel.startScan()
@@ -33,16 +33,16 @@ struct BluetoothListView: View {
                     .disabled(!viewModel.isScanning)
                     .buttonStyle(.bordered)
                 }
-                .padding(.top, 20)
+                .padding(.top, UIConstants.screenWidth * 0.05333333333)
                 
                 // Scanning Indicator
                 if viewModel.isScanning {
-                    HStack(spacing: 10) {
+                    HStack(spacing: UIConstants.screenWidth * 0.02666666667) {
                         Text("Scanning for Devices...")
                             .foregroundColor(.secondary)
                         Spacer()
                         ProgressView()
-                            .frame(width: 32, height: 32)
+                            .frame(width: UIConstants.screenWidth * 0.08533333333, height: UIConstants.screenWidth * 0.08533333333)
                     }
                 }
                 

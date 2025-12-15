@@ -11,7 +11,7 @@ struct DeviceRow: View {
 
     var body: some View {
         HStack {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: UIConstants.screenWidth * 0.01066666667) {
                 Text(device.name ?? "")
                     .font(.headline)
 
@@ -27,6 +27,6 @@ struct DeviceRow: View {
         }
         .padding()
         .background(Color(.secondarySystemBackground))
-        .cornerRadius(12)
+        .cornerRadius(UIConstants.screenWidth * 0.032)
     }
 }

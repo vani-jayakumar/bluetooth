@@ -10,8 +10,20 @@ import Testing
 
 struct BluetoothScannerTests {
 
-    @Test func example() async throws {
-        // Write your test here and use APIs like `#expect(...)` to check expected conditions.
-    }
+    @Test
+       func startScanAddsAtLeastOneDevice() async throws {
+           // GIVEN
+           let viewModel = BluetoothViewModel()
+           #expect(viewModel.devices.isEmpty)
+
+           // WHEN
+           viewModel.startScan()
+
+           // wait for timer (1 second)
+           try await Task.sleep(for: .seconds(1.2))
+
+           // THEN
+           #expect(!viewModel.devices.isEmpty)
+       }
 
 }

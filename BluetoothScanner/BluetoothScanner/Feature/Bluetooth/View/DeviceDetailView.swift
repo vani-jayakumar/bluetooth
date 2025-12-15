@@ -10,13 +10,13 @@ struct DeviceDetailView: View {
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: UIConstants.screenWidth * 0.05333333333) {
 
                 // Icon
                 Image(systemName: "headphones")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 80, height: 80)
+                    .frame(width: UIConstants.screenWidth * 0.2133333333, height: UIConstants.screenWidth * 0.2133333333)
                     .padding(.top)
 
                 // Name
@@ -38,7 +38,7 @@ struct DeviceDetailView: View {
                            value: device.profile ?? "")
 
                 // About Bluetooth
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: UIConstants.screenWidth * 0.02133333333) {
                     Label("About Bluetooth", systemImage: "info.circle")
                         .font(.headline)
 
@@ -48,7 +48,7 @@ struct DeviceDetailView: View {
                 }
                 .padding()
                 .background(Color(.secondarySystemBackground))
-                .cornerRadius(12)
+                .cornerRadius(UIConstants.screenWidth * 0.032)
             }
             .padding()
         }
@@ -71,6 +71,6 @@ struct DetailCard: View {
         }
         .padding()
         .background(Color(.secondarySystemBackground))
-        .cornerRadius(12)
+        .cornerRadius(UIConstants.screenWidth * 0.032)
     }
 }
